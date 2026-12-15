@@ -21,3 +21,54 @@ body {
   background: #0b1120;
   color: #ffffff;
 }
+
+/* ── Shop "launching soon" animations ── */
+@keyframes gtl-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@keyframes gtl-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes gtl-blink {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes gtl-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+@keyframes gtl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtl-anim,
+  .gtl-anim * {
+    animation: none !important;
+  }
+}
