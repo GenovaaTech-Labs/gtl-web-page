@@ -16,6 +16,9 @@
 
 import type { IconName } from "@/components/Icon";
 
+/** Fewest items (total quantity across the whole order) needed before an order can be sent. */
+export const MIN_ORDER_QTY = 5;
+
 export const PRODUCT_CATEGORIES = [
   "Development Boards",
   "Sensors",

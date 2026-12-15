@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { TRAINING } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/enquiry";
-import { ADDRESS, NAV_LINKS, PHONE, SITE_NAME, SOCIAL_LINKS } from "@/lib/site";
+import { ADDRESS, NAV_LINKS, PHONES, SITE_NAME, SOCIAL_LINKS } from "@/lib/site";
 
 const SOCIAL_LABELS: Record<keyof typeof SOCIAL_LINKS, string> = {
   linkedin: "LinkedIn",
@@ -68,13 +68,14 @@ export default function Footer() {
                 {CONTACT_EMAIL}
               </a>
             </li>
-            {PHONE && (
-              <li>
-                <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={linkClass}>
-                  {PHONE}
+            {PHONES.map((phone) => (
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/\s/g, "")}`} className={`${linkClass} inline-flex items-center gap-2`}>
+                  <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {phone}
                 </a>
               </li>
-            )}
+            ))}
             {ADDRESS && <li className="leading-6">{ADDRESS}</li>}
           </ul>
 

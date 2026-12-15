@@ -6,7 +6,7 @@ import { Mail, MessageCircle, Minus, Plus, Search, ShoppingCart, Trash2, X } fro
 import Icon from "@/components/Icon";
 import { badge, card, iconBox, outlineButton, primaryButton } from "@/components/ui";
 import { CONTACT_EMAIL } from "@/lib/enquiry";
-import { PRODUCT_CATEGORIES, PRODUCTS, type ProductCategory } from "@/lib/products";
+import { MIN_ORDER_QTY, PRODUCT_CATEGORIES, PRODUCTS, type ProductCategory } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 type Filter = "All" | ProductCategory;
@@ -70,6 +70,8 @@ export default function ShopCatalog() {
 
   const items = PRODUCTS.filter((p) => order[p.id]).map((p) => ({ product: p, qty: order[p.id] }));
   const count = items.reduce((sum, item) => sum + item.qty, 0);
+  const canOrder = count >= MIN_ORDER_QTY;
+  const remaining = MIN_ORDER_QTY - count;
 
   const orderText = [
     "Hello GenovaaTech Labs, I'd like to order:",
@@ -255,7 +257,7 @@ export default function ShopCatalog() {
               </ul>
 
               <p className="mt-4 text-sm leading-6 text-gray-400">
-                Send your order and we&apos;ll get back to you to confirm availability and delivery / pickup
+                Minimum order is {MIN_ORDER_QTY} items in total. Send your order and we&apos;ll get back to you to confirm availability and delivery / pickup
                 details.
               </p>
             </div>
@@ -285,6 +287,7 @@ export default function ShopCatalog() {
               </span>
             </button>
 
+            {canOrder ? (
             <div className="flex flex-wrap gap-3">
               {whatsappHref && (
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={`${outlineButton} !px-5 !py-2.5 text-sm`}>
@@ -295,6 +298,20 @@ export default function ShopCatalog() {
                 <Mail className="h-4 w-4" aria-hidden="true" /> Send Order
               </a>
             </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-sm text-amber-300" role="status">
+                  Add {remaining} more item{remaining > 1 ? "s" : ""} to place an order (minimum {MIN_ORDER_QTY})
+                </p>
+                <button
+                  type="button"
+                  disabled
+                  className={`${primaryButton} !px-5 !py-2.5 text-sm cursor-not-allowed opacity-40 hover:!bg-[#00BFFF] hover:!shadow-none`}
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" /> Send Order
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

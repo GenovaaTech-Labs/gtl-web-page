@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SectionHeader from "@/components/SectionHeader";
 import ShopCatalog from "@/components/ShopCatalog";
+import { MIN_ORDER_QTY } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Shop Hardware",
@@ -24,7 +25,7 @@ export default function ShopPage() {
         <SectionHeader eyebrow="Shop" title="Hardware Store">
           Development boards, sensors, modules and ready-made kits — the same hardware we use in our
           projects and training labs. Add items to your order and send it to us; we&apos;ll confirm
-          availability and delivery.
+          availability and delivery. Minimum order: {MIN_ORDER_QTY} items.
         </SectionHeader>
 
         <ShopCatalog />
