@@ -13,11 +13,11 @@ export const SOCIAL_LINKS: Record<"linkedin" | "instagram" | "youtube" | "whatsa
   linkedin: "",
   instagram: "",
   youtube: "",
-  whatsapp: "https://wa.me/918186833155",
+  whatsapp: "https://wa.me/919963193247",
 };
 
 /** Optional – shown in the footer when filled in. */
-export const PHONE: string = "+91 81868 33155";
+export const PHONE: string = "+91 99631 93247";
 export const ADDRESS: string = "";
 
 /** Google Forms – used until the /contact form's email backend is set up. */
