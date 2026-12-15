@@ -13,11 +13,11 @@ export const SOCIAL_LINKS: Record<"linkedin" | "instagram" | "youtube" | "whatsa
   linkedin: "",
   instagram: "",
   youtube: "",
-  whatsapp: "",
+  whatsapp: "https://wa.me/918186833155",
 };
 
 /** Optional – shown in the footer when filled in. */
-export const PHONE: string = "";
+export const PHONE: string = "+91 81868 33155";
 export const ADDRESS: string = "";
 
 /** Google Forms – used until the /contact form's email backend is set up. */
@@ -27,11 +27,15 @@ export const FORMS = {
   training: "https://forms.gle/4CAXfvvgSEZoz46CA",
 };
 
-/** Home page sections shown in the navbar and footer (in page order). */
+/**
+ * Links shown in the navbar and footer (in order).
+ * `id` matches a home-page section (used to highlight the section in view); pages use their own path.
+ */
 export const NAV_LINKS = [
-  { id: "services", label: "Services" },
-  { id: "projects", label: "Projects" },
-  { id: "training", label: "Training" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "services", label: "Services", href: "/#services" },
+  { id: "projects", label: "Projects", href: "/#projects" },
+  { id: "training", label: "Training", href: "/#training" },
+  { id: "shop", label: "Shop", href: "/shop" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];

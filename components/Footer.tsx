@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import { TRAINING } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/enquiry";
@@ -37,9 +38,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.id}>
-                <a href={`#${link.id}`} className={linkClass}>
+                <Link href={link.href} className={linkClass}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -50,9 +51,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {TRAINING.filter((program) => program.kind === "course").slice(0, 6).map((program) => (
               <li key={program.title}>
-                <a href="#training" className={linkClass}>
+                <Link href="/#training" className={linkClass}>
                   {program.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

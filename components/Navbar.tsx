@@ -2,13 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { FORMS, NAV_LINKS } from "@/lib/site";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const pathname = usePathname();
+  // On the home page highlight the section in view; on other pages, the link to that page.
+  const active = pathname === "/" ? activeSection : (NAV_LINKS.find((link) => link.href === pathname)?.id ?? null);
 
   // Highlight the section currently in the middle of the screen (home page only).
   useEffect(() => {
@@ -21,14 +25,14 @@ export default function Navbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id === "top" ? null : entry.target.id);
+          if (entry.isIntersecting) setActiveSection(entry.target.id === "top" ? null : entry.target.id);
         }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   const linkClass = (id: string) =>
     `transition hover:text-[#00BFFF] ${active === id ? "text-[#00BFFF]" : "text-gray-300"}`;
@@ -42,13 +46,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop menu */}
-        <div className="hidden items-center gap-8 text-sm md:flex">
+        <div className="hidden items-center gap-8 text-sm lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.id}
-              href={`/#${link.id}`}
+              href={link.href}
               className={linkClass(link.id)}
-              aria-current={active === link.id ? "true" : undefined}
+              aria-current={active === link.id ? (link.href.startsWith("/#") ? "true" : "page") : undefined}
             >
               {link.label}
             </Link>
@@ -66,7 +70,7 @@ export default function Navbar() {
         {/* Mobile button */}
         <button
           type="button"
-          className="text-[#00BFFF] md:hidden"
+          className="text-[#00BFFF] lg:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -80,12 +84,12 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="flex flex-col items-center gap-6 border-t border-gray-800 bg-[#0B1120] py-6 md:hidden"
+          className="flex flex-col items-center gap-6 border-t border-gray-800 bg-[#0B1120] py-6 lg:hidden"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.id}
-              href={`/#${link.id}`}
+              href={link.href}
               className={linkClass(link.id)}
               onClick={() => setMenuOpen(false)}
             >
