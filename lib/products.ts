@@ -3,16 +3,15 @@
  * no other file needs to change.
  *
  * Each line uses the `item()` helper:
- *   item(id, name, category, icon, description, [specs], { price, inStock, image })
+ *   item(id, name, category, icon, description, [specs], { inStock, image })
  *
  * - `id`: unique, URL-safe – don't change it once orders start coming in.
- * - `price`: number in rupees (e.g. { price: 549 }); leave it out to show "Price on request".
  * - `inStock`: { inStock: false } shows "Out of stock" and disables ordering.
  * - `image`: optional path to a file in /public (e.g. { image: "/products/esp32.png" }); an icon is shown otherwise.
  * - `icon`: a key of ICONS in components/Icon.tsx, used when there's no image.
  * - `category`: must be one of PRODUCT_CATEGORIES.
  *
- * ⚠️ This is a starter catalog: remove what you don't stock and add prices before going live.
+ * ⚠️ This is a starter catalog: remove what you don't stock before going live.
  */
 
 import type { IconName } from "@/components/Icon";
@@ -39,7 +38,6 @@ export type Product = {
   category: ProductCategory;
   desc: string;
   specs: string[];
-  price: number | null;
   inStock: boolean;
   icon: IconName;
   image?: string;
@@ -52,9 +50,9 @@ function item(
   icon: IconName,
   desc: string,
   specs: string[],
-  extra: { price?: number; inStock?: boolean; image?: string } = {},
+  extra: { inStock?: boolean; image?: string } = {},
 ): Product {
-  return { id, name, category, icon, desc, specs, price: extra.price ?? null, inStock: extra.inStock ?? true, image: extra.image };
+  return { id, name, category, icon, desc, specs, inStock: extra.inStock ?? true, image: extra.image };
 }
 
 const BOARDS: ProductCategory = "Development Boards";
@@ -72,12 +70,12 @@ const KITS: ProductCategory = "Kits";
 export const PRODUCTS: Product[] = [
   // ── Development boards ─────────────────────────────────────────────
   item("esp32-devkit", "ESP32 DevKit V1", BOARDS, "cpu", "Dual-core Wi-Fi + Bluetooth board – the go-to for IoT projects.", ["Dual-core 240 MHz", "Wi-Fi & BLE", "30-pin, USB programming"]),
-  item("esp8266-nodemcu", "NodeMCU ESP8266", BOARDS, "wifi", "Low-cost Wi-Fi board for simple IoT and home-automation projects.", ["80/160 MHz", "Wi-Fi", "Lua / Arduino"]),
+  item("esp8266-nodemcu", "NodeMCU ESP8266", BOARDS, "wifi", "Wi-Fi board for simple IoT and home-automation projects.", ["80/160 MHz", "Wi-Fi", "Lua / Arduino"]),
   item("esp32-cam", "ESP32-CAM with OV2640", BOARDS, "camera", "Wi-Fi camera board for surveillance, face detection and Edge AI vision.", ["2 MP camera", "Wi-Fi & BLE", "microSD slot"]),
   item("arduino-uno", "Arduino Uno R3 (compatible)", BOARDS, "microchip", "The classic beginner board for learning electronics and C.", ["ATmega328P", "14 digital / 6 analog I/O", "USB-B cable included"]),
   item("arduino-nano", "Arduino Nano (compatible)", BOARDS, "microchip", "Breadboard-friendly Arduino for compact projects.", ["ATmega328P", "Mini-USB", "Pins soldered"]),
   item("arduino-mega", "Arduino Mega 2560 (compatible)", BOARDS, "microchip", "Lots of I/O for robotics, 3D printers and big projects.", ["ATmega2560", "54 digital / 16 analog I/O", "4 hardware UARTs"]),
-  item("stm32-bluepill", "STM32F103 Blue Pill", BOARDS, "microchip", "Low-cost ARM Cortex-M3 board for bare-metal programming.", ["72 MHz Cortex-M3", "64 KB Flash", "Needs ST-Link to program"]),
+  item("stm32-bluepill", "STM32F103 Blue Pill", BOARDS, "microchip", "ARM Cortex-M3 board for bare-metal programming.", ["72 MHz Cortex-M3", "64 KB Flash", "Needs ST-Link to program"]),
   item("stm32-blackpill", "STM32F411 Black Pill", BOARDS, "microchip", "ARM Cortex-M4 board for RTOS and DSP work.", ["100 MHz Cortex-M4F", "512 KB Flash", "USB-C"]),
   item("raspberry-pi-5", "Raspberry Pi 5 (4 GB)", BOARDS, "circuit", "Single-board computer for Embedded Linux and Edge AI.", ["Quad-core Cortex-A76", "4 GB RAM", "Dual 4K HDMI"]),
   item("raspberry-pi-pico", "Raspberry Pi Pico", BOARDS, "microchip", "RP2040 microcontroller board – great for C and MicroPython.", ["Dual-core RP2040", "264 KB RAM", "PIO state machines"]),
@@ -136,7 +134,7 @@ export const PRODUCTS: Product[] = [
 
   // ── Communication modules ──────────────────────────────────────────
   item("hc05", "HC-05 Bluetooth Module", COMMS, "bluetooth", "Classic Bluetooth serial module for phone-controlled projects.", ["Master / slave", "UART", "~10 m range"]),
-  item("nrf24l01", "NRF24L01 2.4 GHz Transceiver", COMMS, "radio", "Low-cost wireless link between two microcontrollers.", ["2.4 GHz", "SPI", "Up to 100 m (PA+LNA version)"]),
+  item("nrf24l01", "NRF24L01 2.4 GHz Transceiver", COMMS, "radio", "Wireless link between two microcontrollers.", ["2.4 GHz", "SPI", "Up to 100 m (PA+LNA version)"]),
   item("lora-sx1278", "LoRa SX1278 Module (433 MHz)", COMMS, "antenna", "Long-range, low-power radio for remote sensor networks.", ["433 MHz", "Several km range", "SPI"]),
   item("sim800l", "SIM800L GSM/GPRS Module", COMMS, "antenna", "Send SMS, make calls and use GPRS from your project.", ["Quad-band 2G", "UART", "Needs 3.7–4.2 V supply"]),
   item("neo6m", "NEO-6M GPS Module", COMMS, "satellite", "GPS receiver for vehicle tracking and location logging.", ["UART", "Antenna included", "1 Hz update"]),
@@ -217,10 +215,3 @@ export const PRODUCTS: Product[] = [
   item("embedded-c-kit", "Embedded C Learning Kit", KITS, "package", "Microcontroller board with LEDs, buttons, display and buzzer for hands-on labs.", ["MCU board", "LCD display", "Lab exercise guide"]),
   item("component-kit", "Electronic Component Starter Kit", KITS, "package", "Resistors, capacitors, LEDs, transistors, diodes and ICs in one box – ideal for ECE students.", ["500+ parts", "Storage box"]),
 ];
-
-/** "₹1,299" or "Price on request". */
-export function formatPrice(price: number | null): string {
-  return price === null
-    ? "Price on request"
-    : new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(price);
-}

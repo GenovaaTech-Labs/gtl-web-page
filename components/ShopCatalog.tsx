@@ -6,7 +6,7 @@ import { Mail, MessageCircle, Minus, Plus, Search, ShoppingCart, Trash2, X } fro
 import Icon from "@/components/Icon";
 import { badge, card, iconBox, outlineButton, primaryButton } from "@/components/ui";
 import { CONTACT_EMAIL } from "@/lib/enquiry";
-import { formatPrice, PRODUCT_CATEGORIES, PRODUCTS, type ProductCategory } from "@/lib/products";
+import { PRODUCT_CATEGORIES, PRODUCTS, type ProductCategory } from "@/lib/products";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 type Filter = "All" | ProductCategory;
@@ -70,26 +70,17 @@ export default function ShopCatalog() {
 
   const items = PRODUCTS.filter((p) => order[p.id]).map((p) => ({ product: p, qty: order[p.id] }));
   const count = items.reduce((sum, item) => sum + item.qty, 0);
-  const total = items.reduce((sum, item) => sum + (item.product.price ?? 0) * item.qty, 0);
-  const hasUnpriced = items.some((item) => item.product.price === null);
 
   const orderText = [
     "Hello GenovaaTech Labs, I'd like to order:",
     "",
-    ...items.map(
-      ({ product, qty }) =>
-        `• ${product.name} × ${qty}${product.price !== null ? ` (${formatPrice(product.price * qty)})` : ""}`,
-    ),
-    "",
-    total > 0 ? `Estimated total: ${formatPrice(total)}${hasUnpriced ? " + items priced on request" : ""}` : "",
+    ...items.map(({ product, qty }) => `• ${product.name} × ${qty}`),
     "",
     "Notes (component values, voltage, etc.):",
     "Name:",
     "Phone:",
     "Delivery address / pickup:",
-  ]
-    .filter((line, i, all) => line !== "" || all[i - 1] !== "")
-    .join("\n");
+  ].join("\n");
 
   const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Hardware order enquiry")}&body=${encodeURIComponent(orderText)}`;
   const whatsappHref = SOCIAL_LINKS.whatsapp
@@ -184,14 +175,9 @@ export default function ShopCatalog() {
                 </ul>
 
                 <div className="mt-auto flex items-end justify-between gap-3 pt-6">
-                  <div>
-                    <p className={product.price === null ? "text-sm font-medium text-gray-300" : "text-xl font-bold text-[#00BFFF]"}>
-                      {formatPrice(product.price)}
-                    </p>
-                    <p className={`mt-1 text-xs ${product.inStock ? "text-emerald-400" : "text-red-400"}`}>
-                      {product.inStock ? "In stock" : "Out of stock"}
-                    </p>
-                  </div>
+                  <p className={`text-sm font-medium ${product.inStock ? "text-emerald-400" : "text-red-400"}`}>
+                    {product.inStock ? "In stock" : "Out of stock"}
+                  </p>
 
                   {!product.inStock ? (
                     <span className="rounded-xl border border-gray-700 px-4 py-2 text-sm text-gray-500">Unavailable</span>
@@ -251,9 +237,7 @@ export default function ShopCatalog() {
                   <li key={product.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div className="min-w-0">
                       <p className="font-medium">{product.name}</p>
-                      <p className="text-sm text-gray-400">
-                        {product.price === null ? "Price on request" : `${formatPrice(product.price)} each`}
-                      </p>
+                      <p className="text-sm text-gray-400">{product.category}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <QtyStepper name={product.name} qty={qty} onChange={(n) => setQty(product.id, n)} />
@@ -271,8 +255,8 @@ export default function ShopCatalog() {
               </ul>
 
               <p className="mt-4 text-sm leading-6 text-gray-400">
-                Send your order and we&apos;ll confirm availability, final price and delivery / pickup details
-                with you before payment.
+                Send your order and we&apos;ll get back to you to confirm availability and delivery / pickup
+                details.
               </p>
             </div>
           )}
@@ -293,7 +277,7 @@ export default function ShopCatalog() {
               </span>
               <span>
                 <span className="block text-sm font-semibold">
-                  {total > 0 ? `${formatPrice(total)}${hasUnpriced ? " +" : ""}` : `${count} item${count > 1 ? "s" : ""}`}
+                  {count} item{count > 1 ? "s" : ""}
                 </span>
                 <span className="block text-xs text-gray-400 underline-offset-2 hover:underline">
                   {panelOpen ? "Hide order" : "View order"}
