@@ -1,8 +1,8 @@
 export const SITE_URL = "https://www.genovaatechlabs.com";
 export const SITE_NAME = "GenovaaTech Labs";
-export const SITE_TITLE = "GenovaaTech Labs | Embedded Systems • IoT • Edge AI";
+export const SITE_TITLE = "GenovaaTech Labs | Embedded R&D, Consultancy & Internships";
 export const SITE_DESCRIPTION =
-  "GenovaaTech Labs – Embedded Systems Development, IoT Solutions, Edge AI Products, and Engineering Training Programs.";
+  "GenovaaTech Labs – Embedded R&D and consultancy for companies, online internships with verified certificates, and mini & major projects including AI for students.";
 
 /**
  * Social / contact links shown in the footer. Leave a value as "" to hide it.
@@ -18,7 +18,7 @@ export const SOCIAL_LINKS: Record<"linkedin" | "instagram" | "youtube" | "whatsa
 };
 
 /** Phone numbers shown in the footer (leave the list empty to hide them). */
-export const PHONES: string[] = ["+91 99631 93247", "+91 89859 44104"];
+export const PHONES: string[] = ["+91 99631 93241", "+91 89859 44104"];
 
 /** Optional – shown in the footer when filled in. */
 export const ADDRESS: string = "";
@@ -35,10 +35,10 @@ export const FORMS = {
  * `id` matches a home-page section (used to highlight the section in view); pages use their own path.
  */
 export const NAV_LINKS = [
-  { id: "services", label: "Services", href: "/#services" },
+  { id: "rnd", label: "R&D", href: "/#rnd" },
+  { id: "consultancy", label: "Consultancy", href: "/#consultancy" },
+  { id: "internships", label: "Internships", href: "/#internships" },
   { id: "projects", label: "Projects", href: "/#projects" },
-  { id: "training", label: "Training", href: "/#training" },
   { id: "shop", label: "Shop", href: "/shop" },
-  { id: "about", label: "About", href: "/#about" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ];

@@ -21,6 +21,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-gray-800 bg-[#0B1120] text-gray-400">
+      <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
       <div className="max-w-6xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
@@ -28,13 +29,13 @@ export default function Footer() {
             <span className="text-lg font-bold text-white">{SITE_NAME}</span>
           </div>
           <p className="mt-4 text-sm leading-6">
-            Embedded Systems • IoT • Edge AI. Engineering solutions, industry projects and
-            hands-on training.
+            Embedded R&D and consultancy for companies. Online internships and
+            mini & major projects, including AI, for students.
           </p>
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-gold">Quick Links</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.id}>
@@ -47,11 +48,11 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Programs</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-gold">Programs</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {TRAINING.filter((program) => program.kind === "course").slice(0, 6).map((program) => (
               <li key={program.title}>
-                <Link href="/#training" className={linkClass}>
+                <Link href="/#internships" className={linkClass}>
                   {program.title}
                 </Link>
               </li>
@@ -60,7 +61,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Get in Touch</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-gold">Get in Touch</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} inline-flex items-center gap-2 break-all`}>

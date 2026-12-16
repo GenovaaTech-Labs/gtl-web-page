@@ -5,6 +5,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Brand palette: cyan (primary) with gold + emerald accents for a premium feel. */
+@theme {
+  --color-brand: #00bfff;
+  --color-gold: #f5c451;
+  --color-emerald: #34d399;
+}
+
+/* Cyan → emerald → gold gradient text for highlighted words and numbers. */
+@utility text-premium {
+  background-image: linear-gradient(90deg, #00bfff 0%, #34d399 50%, #f5c451 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold gradient fill for the main call-to-action buttons. */
+@utility bg-gold-gradient {
+  background-image: linear-gradient(135deg, #ffe08a 0%, #f5c451 45%, #e0a030 100%);
+}
+
 html {
   scroll-behavior: smooth;
   /* keep section headings clear of the fixed navbar when jumping to #anchors */

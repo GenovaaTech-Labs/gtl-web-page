@@ -38,7 +38,7 @@ export default async function OpengraphImage() {
             Embedded Systems • IoT • Edge AI • RTOS • FPGA
           </div>
           <div style={{ fontSize: 28, marginTop: 8, color: "#9CA3AF" }}>
-            Projects • Consulting • Training
+            R&D • Consultancy • Internships • AI Projects
           </div>
         </div>
       </div>
