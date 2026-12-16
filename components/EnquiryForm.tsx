@@ -1,10 +1,14 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
-import { sendEnquiry } from "@/app/contact/actions";
+import { useState, type FormEvent } from "react";
 import {
+  CONTACT_EMAIL,
   COURSES,
   ENQUIRY_TYPES,
+  FORMSPREE_FORM_ID,
+  INTERNSHIP_DURATIONS,
+  INTERNSHIP_TRACK_NAMES,
+  STUDENT_TYPES,
   type EnquiryField,
   type EnquiryResult,
   type EnquiryType,
@@ -15,27 +19,103 @@ const inputClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-gray-300";
 
+const MAX = { name: 100, email: 200, phone: 20, organization: 150, message: 3000 };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d][\d\s()-]{6,19}$/;
+
+const SEND_FAILED = `Sorry, we couldn't send your message right now. Please WhatsApp us or email ${CONTACT_EMAIL}.`;
+
+/** Read a form value as a trimmed, single-line string (multi-line only for the message). */
+function read(form: FormData, key: string, multiline = false): string {
+  const value = form.get(key);
+  if (typeof value !== "string") return "";
+  return multiline ? value.trim() : value.trim().replace(/\s+/g, " ");
+}
+
 export default function EnquiryForm({ initialType }: { initialType: EnquiryType }) {
   const [type, setType] = useState<EnquiryType>(initialType);
   const [result, setResult] = useState<EnquiryResult | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
 
+  const isStudent = STUDENT_TYPES.includes(type);
+  const messageRequired = type === "project" || type === "consultancy" || type === "general";
   const errors = result?.status === "error" ? (result.fieldErrors ?? {}) : {};
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    // Handle submission manually so the form is NOT auto-reset on validation errors.
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    // Handle submission manually so the form is NOT reset when something needs fixing.
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    startTransition(async () => {
-      try {
-        setResult(await sendEnquiry(data));
-      } catch {
-        setResult({
-          status: "error",
-          message: "Network error – please check your connection and try again.",
-        });
+    const form = new FormData(event.currentTarget);
+
+    const name = read(form, "name");
+    const email = read(form, "email");
+    const phone = read(form, "phone");
+    const organization = read(form, "organization");
+    const course = read(form, "course");
+    const duration = read(form, "duration");
+    const track = read(form, "track");
+    const message = read(form, "message", true);
+
+    const fieldErrors: Partial<Record<EnquiryField, string>> = {};
+    if (!name) fieldErrors.name = "Please enter your name.";
+    else if (name.length > MAX.name) fieldErrors.name = "Name is too long.";
+    if (!EMAIL_RE.test(email) || email.length > MAX.email) fieldErrors.email = "Please enter a valid email address.";
+    if (isStudent && !phone) fieldErrors.phone = "Please enter your phone / WhatsApp number.";
+    else if (phone && !PHONE_RE.test(phone)) fieldErrors.phone = "Please enter a valid phone number.";
+    if (organization.length > MAX.organization) fieldErrors.organization = "This is too long.";
+    if (type === "internship" && !INTERNSHIP_DURATIONS.includes(duration)) fieldErrors.duration = "Please choose a duration.";
+    if (type === "internship" && !INTERNSHIP_TRACK_NAMES.includes(track)) fieldErrors.track = "Please choose a track.";
+    if (type === "training" && !COURSES.includes(course)) fieldErrors.course = "Please choose a program.";
+    if (messageRequired && message.length < 10) fieldErrors.message = "Please tell us a little more (at least 10 characters).";
+    if (message.length > MAX.message) fieldErrors.message = `Please keep your message under ${MAX.message} characters.`;
+
+    if (Object.keys(fieldErrors).length > 0) {
+      setResult({ status: "error", message: "Please fix the highlighted fields.", fieldErrors });
+      return;
+    }
+
+    if (!FORMSPREE_FORM_ID) {
+      setResult({ status: "error", message: SEND_FAILED });
+      return;
+    }
+
+    // Readable field names – these become the labels in the email Formspree sends you.
+    const label = ENQUIRY_TYPES[type];
+    const detail = type === "internship" ? ` – ${duration}, ${track}` : type === "training" ? ` – ${course}` : "";
+    const payload = new FormData();
+    payload.set("_subject", `[${label}] ${name}${detail}`);
+    payload.set("_gotcha", read(form, "_gotcha")); // honeypot: Formspree silently drops spam that fills it
+    payload.set("Enquiry type", label);
+    payload.set("Name", name);
+    payload.set("email", email); // the field Formspree uses as the reply-to address
+    payload.set("Phone / WhatsApp", phone || "—");
+    payload.set(isStudent ? "College / Institution" : "Company / Organization", organization || "—");
+    if (type === "internship") {
+      payload.set("Internship duration", duration);
+      payload.set("Track", track);
+    }
+    if (type === "training") payload.set("Program", course);
+    payload.set("Message", message || "—");
+
+    setPending(true);
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
+        method: "POST",
+        body: payload,
+        headers: { Accept: "application/json" },
+      });
+      if (response.ok) {
+        setResult({ status: "success" });
+      } else {
+        const body = (await response.json().catch(() => null)) as { errors?: { message?: string }[] } | null;
+        const details = body?.errors?.map((e) => e.message).filter(Boolean).join(" ");
+        console.error("Formspree error:", response.status, details);
+        setResult({ status: "error", message: SEND_FAILED });
       }
-    });
+    } catch {
+      setResult({ status: "error", message: "Network error – please check your connection and try again." });
+    } finally {
+      setPending(false);
+    }
   }
 
   if (result?.status === "success") {
@@ -71,15 +151,35 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
       </p>
     ) : null;
 
+  const select = (name: EnquiryField, label: string, placeholder: string, options: readonly string[]) => (
+    <div>
+      <label htmlFor={name} className={labelClass}>
+        {label} *
+      </label>
+      <select {...fieldProps(name)} required defaultValue="" className={inputClass}>
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+      {errorText(name)}
+    </div>
+  );
+
   return (
     <form
       onSubmit={handleSubmit}
+      noValidate
       className="relative space-y-6 rounded-2xl border border-gray-800 bg-[#111827] p-6 text-left md:p-10"
     >
       {/* Honeypot for spam bots – hidden from people and screen readers */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="_gotcha">Leave this empty</label>
+        <input id="_gotcha" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div>
@@ -89,7 +189,10 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
         <select
           {...fieldProps("type")}
           value={type}
-          onChange={(e) => setType(e.target.value as EnquiryType)}
+          onChange={(e) => {
+            setType(e.target.value as EnquiryType);
+            setResult(null);
+          }}
           className={inputClass}
         >
           {Object.entries(ENQUIRY_TYPES).map(([value, label]) => (
@@ -106,7 +209,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
           <label htmlFor="name" className={labelClass}>
             Full name *
           </label>
-          <input {...fieldProps("name")} required maxLength={100} autoComplete="name" className={inputClass} />
+          <input {...fieldProps("name")} required maxLength={MAX.name} autoComplete="name" className={inputClass} />
           {errorText("name")}
         </div>
         <div>
@@ -117,7 +220,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
             {...fieldProps("email")}
             type="email"
             required
-            maxLength={200}
+            maxLength={MAX.email}
             autoComplete="email"
             className={inputClass}
           />
@@ -125,12 +228,13 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
         </div>
         <div>
           <label htmlFor="phone" className={labelClass}>
-            Phone / WhatsApp
+            Phone / WhatsApp{isStudent ? " *" : ""}
           </label>
           <input
             {...fieldProps("phone")}
             type="tel"
-            maxLength={20}
+            required={isStudent}
+            maxLength={MAX.phone}
             autoComplete="tel"
             placeholder="+91 98765 43210"
             className={inputClass}
@@ -139,52 +243,50 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
         </div>
         <div>
           <label htmlFor="organization" className={labelClass}>
-            {type === "training" ? "College / Institution" : "Company / Organization"}
+            {isStudent ? "College / Institution" : "Company / Organization"}
           </label>
-          <input {...fieldProps("organization")} maxLength={150} autoComplete="organization" className={inputClass} />
+          <input
+            {...fieldProps("organization")}
+            maxLength={MAX.organization}
+            autoComplete="organization"
+            className={inputClass}
+          />
           {errorText("organization")}
         </div>
       </div>
 
-      {type === "training" && (
-        <div>
-          <label htmlFor="course" className={labelClass}>
-            Program *
-          </label>
-          <select {...fieldProps("course")} required defaultValue="" className={inputClass}>
-            <option value="" disabled>
-              Select a program
-            </option>
-            {COURSES.map((course) => (
-              <option key={course} value={course}>
-                {course}
-              </option>
-            ))}
-          </select>
-          {errorText("course")}
+      {type === "internship" && (
+        <div className="grid gap-6 md:grid-cols-2">
+          {select("duration", "Internship duration", "Select duration", INTERNSHIP_DURATIONS)}
+          {select("track", "Track", "Select a track", INTERNSHIP_TRACK_NAMES)}
         </div>
       )}
 
+      {type === "training" && select("course", "Program", "Select a program", COURSES)}
+
       <div>
         <label htmlFor="message" className={labelClass}>
-          {type === "training"
-            ? "Anything you'd like us to know? (optional)"
-            : type === "project"
-              ? "Describe your project *"
-              : "Message *"}
+          {type === "project"
+            ? "Describe your project *"
+            : type === "consultancy"
+              ? "Tell us about your product or requirement *"
+              : messageRequired
+                ? "Message *"
+                : "Anything you'd like us to know? (optional)"}
         </label>
         <textarea
           {...fieldProps("message")}
           rows={6}
-          required={type !== "training"}
-          minLength={type !== "training" ? 10 : undefined}
-          maxLength={3000}
+          required={messageRequired}
+          maxLength={MAX.message}
           placeholder={
             type === "project"
-              ? "What should it do? Hardware/platform, timeline, budget…"
-              : type === "training"
-                ? "Preferred batch timings, experience level…"
-                : "How can we help?"
+              ? "Mini or major project? Topic / idea, hardware, deadline…"
+              : type === "consultancy"
+                ? "What are you building? Platform, stage, timeline…"
+                : isStudent
+                  ? "Year of study, preferred batch timings, experience level…"
+                  : "How can we help?"
           }
           className={inputClass}
         />
@@ -202,7 +304,13 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
         disabled={pending}
         className="w-full rounded-xl bg-[#00BFFF] px-8 py-4 font-semibold text-black transition hover:scale-[1.02] disabled:cursor-wait disabled:opacity-60 disabled:hover:scale-100"
       >
-        {pending ? "Sending…" : type === "training" ? "Register Now" : "Send Enquiry"}
+        {pending
+          ? "Sending…"
+          : type === "internship"
+            ? "Apply Now"
+            : type === "training"
+              ? "Register Now"
+              : "Send Enquiry"}
       </button>
     </form>
   );

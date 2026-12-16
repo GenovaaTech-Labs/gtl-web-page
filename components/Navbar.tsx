@@ -58,12 +58,10 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href={FORMS.training}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-[#00BFFF] px-4 py-2 font-semibold text-black transition hover:bg-[#33CCFF]"
+            href={FORMS.internship}
+            className="rounded-lg bg-brand-gradient px-4 py-2 font-semibold text-[#04121f] transition hover:brightness-110 hover:shadow-[0_0_20px_-4px_#3b82f6]"
           >
-            Register
+            Apply Now
           </a>
         </div>
 
@@ -97,13 +95,11 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href={FORMS.training}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-[#00BFFF] px-6 py-2 font-semibold text-black"
+            href={FORMS.internship}
+            className="rounded-lg bg-brand-gradient px-6 py-2 font-semibold text-[#04121f]"
             onClick={() => setMenuOpen(false)}
           >
-            Register
+            Apply Now
           </a>
         </div>
       )}

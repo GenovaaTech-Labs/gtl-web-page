@@ -5,6 +5,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Brand palette ("electric blue"): cyan from the logo, deep electric blue and a soft indigo-violet accent. */
+@theme {
+  --color-brand: #00bfff;
+  --color-electric: #3b82f6;
+  --color-accent: #818cf8;
+}
+
+/* Cyan → electric blue → violet gradient text for highlighted words and numbers. */
+@utility text-premium {
+  background-image: linear-gradient(90deg, #00bfff 0%, #3b82f6 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cyan → electric blue fill for the main call-to-action buttons. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #38d4ff 0%, #00bfff 40%, #3b82f6 100%);
+}
+
 html {
   scroll-behavior: smooth;
   /* keep section headings clear of the fixed navbar when jumping to #anchors */

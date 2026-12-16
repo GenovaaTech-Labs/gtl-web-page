@@ -144,7 +144,7 @@ export default function ShopPage() {
         <h1 className="mt-2 text-4xl font-bold leading-tight md:text-6xl">
           Hardware Store
           <br />
-          <span className="text-[#00BFFF]">Launching Soon</span>
+          <span className="text-premium">Launching Soon</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-400">
