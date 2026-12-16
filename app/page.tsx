@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import ParticlesBG from "@/components/ParticlesBG";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,28 +9,12 @@ import Icon from "@/components/Icon";
 import ProjectsGrid from "@/components/ProjectsGrid";
 import SectionHeader from "@/components/SectionHeader";
 import { badge, card, iconBox, outlineButton, primaryButton, section } from "@/components/ui";
-import {
-  AI_PROJECT_IDEAS,
-  AUDIENCES,
-  CONSULTANCY,
-  ENGAGEMENT_MODELS,
-  FAQ,
-  INTERNSHIP_PLANS,
-  INTERNSHIP_STEPS,
-  INTERNSHIP_TRACKS,
-  PROCESS,
-  PROJECT_INCLUDES,
-  PROJECT_TYPES,
-  RND,
-  STATS,
-  TECH_STACK,
-  TRAINING,
-  WHY_US,
-} from "@/lib/content";
+import { PROCESS, SERVICES, STATS, TECH_STACK, TRAINING, WHY_US } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/enquiry";
-import { FORMS, PHONES, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { FORMS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const COURSES = TRAINING.filter((program) => program.kind === "course");
+const STUDENT_PROJECTS = TRAINING.filter((program) => program.kind === "project");
 
 /** Stagger cards within a row only, so later rows don't wait to appear. */
 const stagger = (index: number, perRow: number) => (index % perRow) * 0.08;
@@ -42,41 +26,16 @@ const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   email: CONTACT_EMAIL,
-  telephone: PHONES[0],
   description: SITE_DESCRIPTION,
   knowsAbout: ["Embedded Systems", "IoT", "Edge AI", "RTOS", "FPGA", "Embedded Linux"],
 };
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
-
-/** Small cyan tick list used in several cards. */
-function TickList({ items, className = "" }: { items: string[]; className?: string }) {
-  return (
-    <ul className={`space-y-2.5 text-sm text-gray-300 ${className}`}>
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" aria-hidden="true" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function Home() {
   return (
     <main className="relative overflow-hidden bg-[#0B1120] text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, faqJsonLd]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
 
       {/* Faint circuit grid behind the whole page */}
@@ -87,15 +46,13 @@ export default function Home() {
       <Navbar />
 
       {/* ───────────── HERO ───────────── */}
-      <section id="top" className="relative isolate px-6 pb-20 pt-32 md:pb-24 md:pt-40">
+      <section id="top" className="relative isolate px-6 pb-20 pt-32 md:pb-28 md:pt-40">
         <ParticlesBG className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute left-1/2 top-1/3 -z-10 h-[500px] w-[500px] max-w-full -translate-x-1/2 rounded-full bg-[#00BFFF]/15 blur-[150px] lg:left-3/4" />
-        <div className="absolute bottom-0 left-0 -z-10 h-[360px] w-[360px] max-w-full rounded-full bg-gold/10 blur-[140px]" />
-        <div className="absolute right-0 top-10 -z-10 h-[300px] w-[300px] max-w-full rounded-full bg-emerald/10 blur-[130px]" />
 
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="text-center lg:text-left">
-            <p className={badge}>Embedded R&amp;D • Consultancy • Internships • AI Projects</p>
+            <p className={badge}>Embedded Systems • IoT • Edge AI • RTOS • FPGA</p>
 
             <Reveal
               as="h1"
@@ -103,21 +60,20 @@ export default function Home() {
               y={-30}
               className="mt-6 text-4xl font-bold leading-tight md:text-6xl"
             >
-              Embedded R&amp;D, Consultancy &amp;{" "}
-              <span className="text-premium">Industry Internships</span>
+              Powering Embedded <span className="text-[#00BFFF]">Intelligence</span>
             </Reveal>
 
             <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-400 lg:mx-0">
-              We build embedded, IoT and AI products for companies, and train the next generation of
-              engineers through real projects and certified online internships.
+              We design and build embedded, IoT and Edge AI products for startups and businesses —
+              and train engineers through hands-on, industry-oriented programs.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
-              <a href={FORMS.project} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-                Start a Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <a href="#services" className={primaryButton}>
+                Our Services <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href={FORMS.training} target="_blank" rel="noopener noreferrer" className={outlineButton}>
-                Apply for Internship
+              <a href="#training" className={outlineButton}>
+                Training Programs
               </a>
             </div>
 
@@ -125,7 +81,7 @@ export default function Home() {
               {STATS.map((stat) => (
                 <div key={stat.label} className="flex flex-col">
                   <dt className="text-xs text-gray-400 md:text-sm">{stat.label}</dt>
-                  <dd className="order-first text-2xl font-bold text-premium md:text-3xl">
+                  <dd className="order-first text-2xl font-bold text-[#00BFFF] md:text-3xl">
                     <CountUp value={stat.value} />
                   </dd>
                 </div>
@@ -148,86 +104,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── WHO WE WORK WITH ───────────── */}
-      <section className="relative px-6 pb-20 md:pb-28" aria-label="Who we work with">
-        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-          {AUDIENCES.map((audience, i) => (
-            <Reveal
-              key={audience.eyebrow}
-              delay={stagger(i, 2)}
-              className={`${card} flex flex-col !p-8 md:!p-10 ${i === 1 ? "border-gold/40" : "border-[#00BFFF]/40"}`}
-            >
-              <div className="flex items-center gap-4">
-                <div className={iconBox}>
-                  <Icon name={audience.icon} className="h-5 w-5" />
-                </div>
-                <p className={`text-sm font-semibold uppercase tracking-widest ${i === 1 ? "text-gold" : "text-[#00BFFF]"}`}>
-                  {audience.eyebrow}
-                </p>
-              </div>
-              <h2 className="mt-6 text-2xl font-bold md:text-3xl">{audience.title}</h2>
-              <TickList items={audience.points} className="mt-6 text-base" />
-              <a
-                href={audience.cta.href}
-                className="mt-8 inline-flex items-center gap-2 self-start font-semibold text-[#00BFFF] transition hover:gap-3"
-              >
-                {audience.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────────── R&D ───────────── */}
-      <section id="rnd" className={`relative bg-[#0E1526] ${section}`}>
-        <SectionHeader eyebrow="Embedded R&D" title="Research & Product Development">
-          From concept to production-ready hardware – our R&amp;D team designs, builds and validates
-          embedded, IoT and Edge AI products for startups and businesses.
+      {/* ───────────── SERVICES ───────────── */}
+      <section id="services" className={`relative ${section}`}>
+        <SectionHeader eyebrow="Services" title="What We Do">
+          From concept to deployment — engineering services and training for students, startups and
+          businesses.
         </SectionHeader>
 
-        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {RND.map((item, i) => (
-            <Reveal key={item.title} delay={stagger(i, 3)} className={`${card} flex gap-4 sm:block`}>
+        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((service, i) => (
+            <Reveal key={service.title} delay={stagger(i, 4)} className={`${card} flex gap-4 sm:block`}>
               <div className={iconBox}>
-                <Icon name={item.icon} className="h-5 w-5" />
+                <Icon name={service.icon} className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold sm:mt-5">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-400">{item.desc}</p>
+                <h3 className="text-lg font-semibold sm:mt-5">{service.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-400">{service.desc}</p>
               </div>
             </Reveal>
           ))}
         </div>
 
-        {/* Engineering process as a compact timeline */}
-        <div className="mx-auto mt-20 max-w-6xl">
-          <h3 className="text-center text-2xl font-bold">How We Build</h3>
-          <div className="relative mt-12">
-            <div
-              aria-hidden="true"
-              className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-gradient-to-r from-[#00BFFF]/40 via-emerald/60 to-gold/60 md:block"
-            />
-            <ol className="relative grid gap-8 md:grid-cols-4">
-              {PROCESS.map((step, i) => (
-                <li key={step.title} className="relative flex gap-4 md:block md:text-center">
-                  <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-[#0B1120] text-sm font-bold text-gold shadow-[0_0_18px_-4px_#f5c451] md:mx-auto">
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <h4 className="font-semibold md:mt-4">{step.title}</h4>
-                    <p className="mt-1 text-sm leading-6 text-gray-400 md:mt-2">{step.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-
-        <div className="mx-auto mt-16 max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-gray-400">Technologies we work with</p>
+        <div className="mx-auto mt-14 max-w-4xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gray-400">
+            Technologies we work with
+          </p>
           <ul className="mt-5 flex flex-wrap justify-center gap-3">
             {TECH_STACK.map((tech) => (
-              <li key={tech} className="rounded-full border border-gray-800 bg-[#111827] px-4 py-1.5 text-sm text-[#00BFFF]">
+              <li
+                key={tech}
+                className="rounded-full border border-gray-800 bg-[#111827] px-4 py-1.5 text-sm text-[#00BFFF]"
+              >
                 {tech}
               </li>
             ))}
@@ -235,233 +142,82 @@ export default function Home() {
         </div>
 
         <div className="mt-12 text-center">
-          <a href={FORMS.project} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-            Discuss Your Product <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      {/* ───────────── CONSULTANCY ───────────── */}
-      <section id="consultancy" className={`relative ${section}`}>
-        <SectionHeader eyebrow="Consultancy" title="Expert Embedded Consultancy">
-          Get experienced embedded engineers on your side – to review, guide or rescue your product,
-          without hiring a full-time team.
-        </SectionHeader>
-
-        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CONSULTANCY.map((item, i) => (
-            <Reveal key={item.title} delay={stagger(i, 3)} className={`${card} flex gap-4 sm:block`}>
-              <div className={iconBox}>
-                <Icon name={item.icon} className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold sm:mt-5">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-400">{item.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-6 rounded-2xl border border-gray-800 bg-[#111827] px-6 py-8 text-center md:flex-row md:justify-between md:text-left">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-gold">Flexible engagement</p>
-            <ul className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
-              {ENGAGEMENT_MODELS.map((model) => (
-                <li key={model} className={badge}>
-                  {model}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <a href={FORMS.services} target="_blank" rel="noopener noreferrer" className={`${primaryButton} shrink-0`}>
-            Book a Consultation
-          </a>
-        </div>
-      </section>
-
-      {/* ───────────── INTERNSHIPS ───────────── */}
-      <section id="internships" className={`relative bg-[#0E1526] ${section}`}>
-        <SectionHeader eyebrow="Internships" title="Online Internships with Verified Certificate">
-          Industry-oriented, mentor-led online internships for engineering students. Learn by doing,
-          build a real project, and earn a verified internship certificate.
-        </SectionHeader>
-
-        {/* Plans */}
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          {INTERNSHIP_PLANS.map((plan, i) => (
-            <Reveal
-              key={plan.name}
-              delay={stagger(i, 2)}
-              className={`relative flex flex-col rounded-2xl border p-8 text-left ${
-                plan.highlight
-                  ? "border-gold/60 bg-gradient-to-br from-gold/15 via-[#111827] to-[#111827] shadow-[0_0_50px_-20px_#f5c451]"
-                  : "border-[#00BFFF]/40 bg-gradient-to-br from-[#00BFFF]/10 via-[#111827] to-[#111827]"
-              }`}
-            >
-              {plan.highlight && (
-                <span className="absolute -top-3 right-6 rounded-full bg-gold-gradient px-3 py-1 text-xs font-bold text-[#1a1203]">
-                  Recommended
-                </span>
-              )}
-              <div className="flex items-center gap-3">
-                <Icon name="calendar" className={`h-5 w-5 ${plan.highlight ? "text-gold" : "text-[#00BFFF]"}`} />
-                <p className={`text-3xl font-bold ${plan.highlight ? "text-gold" : "text-[#00BFFF]"}`}>{plan.duration}</p>
-              </div>
-              <h3 className="mt-3 text-xl font-semibold">{plan.name}</h3>
-              <p className="mt-2 text-sm text-gray-400">{plan.tagline}</p>
-              <TickList items={plan.features} className="mt-6" />
-              <div className="mt-auto pt-8">
-                <a
-                  href={FORMS.training}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${plan.highlight ? primaryButton : outlineButton} w-full`}
-                >
-                  Apply for {plan.duration}
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <p className="mx-auto mt-6 flex max-w-5xl items-center justify-center gap-2 text-center text-sm text-gray-400">
-          <Icon name="laptop" className="h-4 w-4 text-[#00BFFF]" />
-          100% online · Paid program · Verified certificate on completion
-        </p>
-
-        {/* Tracks */}
-        <div className="mx-auto mt-20 max-w-6xl">
-          <h3 className="text-center text-2xl font-bold">Choose Your Track</h3>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {INTERNSHIP_TRACKS.map((track) => (
-              <li key={track.title} className={`${card} flex items-center gap-4 !p-5`}>
-                <div className={iconBox}>
-                  <Icon name={track.icon} className="h-5 w-5" />
-                </div>
-                <span className="font-semibold">{track.title}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* How it works */}
-        <div className="mx-auto mt-20 max-w-6xl">
-          <h3 className="text-center text-2xl font-bold">How It Works</h3>
-          <div className="relative mt-12">
-            <div
-              aria-hidden="true"
-              className="absolute left-[10%] right-[10%] top-5 hidden h-px bg-gradient-to-r from-[#00BFFF]/40 via-emerald/60 to-gold/60 md:block"
-            />
-            <ol className="relative grid gap-8 md:grid-cols-5">
-              {INTERNSHIP_STEPS.map((step, i) => (
-                <li key={step.title} className="relative flex gap-4 md:block md:text-center">
-                  <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold bg-[#0B1120] text-sm font-bold text-gold shadow-[0_0_18px_-4px_#f5c451] md:mx-auto">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h4 className="font-semibold md:mt-4">{step.title}</h4>
-                    <p className="mt-1 text-sm leading-6 text-gray-400 md:mt-2">{step.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-
-        {/* Short courses (formerly Training Programs) */}
-        <div id="training" className="mx-auto mt-20 max-w-4xl scroll-mt-24 rounded-2xl border border-gray-800 bg-[#111827] px-6 py-8 text-center">
-          <h3 className="text-xl font-semibold">Prefer a short course?</h3>
-          <p className="mt-2 text-sm text-gray-400">
-            Hands-on training programs you can take on their own or alongside your internship.
-          </p>
-          <ul className="mt-6 flex flex-wrap justify-center gap-3">
-            {COURSES.map((course) => (
-              <li key={course.title} className="rounded-full border border-gray-700 px-4 py-1.5 text-sm text-gray-200">
-                {course.title}
-                <span className="ml-2 text-xs text-gray-500">{course.level}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-12 text-center">
-          <a href={FORMS.training} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-            Apply for Internship <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <a href={FORMS.services} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+            Get a Customized Project
           </a>
         </div>
       </section>
 
       {/* ───────────── PROJECTS ───────────── */}
-      <section id="projects" className={`relative ${section}`}>
-        <SectionHeader eyebrow="Student Projects" title="Mini & Major Projects – including AI">
-          Guided academic projects that actually work – from idea and hardware to code, report and
-          final demo.
+      <section id="projects" className={`relative bg-[#0E1526] ${section}`}>
+        <SectionHeader eyebrow="Projects" title="Featured Projects">
+          A selection of embedded, IoT and Edge AI systems we have built and mentored.
+        </SectionHeader>
+        <ProjectsGrid />
+      </section>
+
+      {/* ───────────── TRAINING ───────────── */}
+      <section id="training" className={`relative ${section}`}>
+        <SectionHeader eyebrow="Training" title="Training Programs">
+          Industry-oriented, hands-on programs that take you from fundamentals to real projects.
         </SectionHeader>
 
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
-          {PROJECT_TYPES.map((type, i) => (
-            <Reveal key={type.title} delay={stagger(i, 3)} className={`${card} flex flex-col`}>
-              <div className={iconBox}>
-                <Icon name={type.icon} className="h-5 w-5" />
-              </div>
-              <h3 className="mt-5 text-xl font-semibold">{type.title}</h3>
-              <span className={`${badge} mt-2 self-start`}>{type.for}</span>
-              <TickList items={type.points} className="mt-5" />
-            </Reveal>
-          ))}
+        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {COURSES.map((program, i) => {
+            const details = [program.duration, program.mode, program.fee].filter(Boolean);
+            return (
+              <Reveal key={program.title} delay={stagger(i, 4)} className={`${card} flex flex-col`}>
+                <h3 className="text-lg font-semibold">{program.title}</h3>
+                <span className={`${badge} mt-3 self-start`}>{program.level}</span>
+                <ul className="mt-4 space-y-2 text-sm text-gray-400">
+                  {program.topics.map((topic) => (
+                    <li key={topic} className="flex gap-2">
+                      <span className="text-[#00BFFF]" aria-hidden="true">
+                        ▸
+                      </span>
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+                {details.length > 0 && (
+                  <p className="mt-auto pt-5 text-xs text-gray-300">{details.join(" • ")}</p>
+                )}
+              </Reveal>
+            );
+          })}
 
-          {/* AI projects – highlighted */}
+          {/* Student projects – highlighted as the last card */}
           <Reveal
-            delay={stagger(2, 3)}
-            className="flex flex-col rounded-xl border border-gold/50 bg-gradient-to-br from-gold/15 via-[#111827] to-emerald/10 p-6 text-left shadow-[0_0_40px_-18px_#f5c451]"
+            delay={stagger(COURSES.length, 4)}
+            className="flex flex-col rounded-xl border border-[#00BFFF]/50 bg-gradient-to-br from-[#00BFFF]/15 to-[#111827] p-6 text-left"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-gold/15 text-gold ring-1 ring-gold/30">
-              <Icon name="bot" className="h-5 w-5" />
-            </div>
-            <h3 className="mt-5 text-xl font-semibold">
-              <span className="text-premium">AI Projects</span>
-            </h3>
-            <p className="mt-2 text-sm text-gray-400">Popular AI & Edge AI project ideas:</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {AI_PROJECT_IDEAS.map((idea) => (
-                <li key={idea} className="rounded-full bg-[#0B1120]/70 px-3 py-1 text-xs text-gray-200 ring-1 ring-gold/25">
-                  {idea}
+            <h3 className="text-lg font-semibold">Student Projects</h3>
+            <span className={`${badge} mt-3 self-start`}>Mentored</span>
+            <ul className="mt-4 space-y-3 text-sm">
+              {STUDENT_PROJECTS.map((program) => (
+                <li key={program.title}>
+                  <p className="font-medium text-white">{program.title}</p>
+                  <p className="text-gray-400">{program.topics.join(" • ")}</p>
                 </li>
               ))}
             </ul>
           </Reveal>
         </div>
 
-        {/* What's included */}
-        <div className="mx-auto mt-10 max-w-6xl rounded-2xl border border-gray-800 bg-[#111827] px-6 py-6">
-          <p className="text-center text-sm font-semibold uppercase tracking-widest text-gold">Every project includes</p>
-          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {PROJECT_INCLUDES.map((item) => (
-              <li key={item.label} className="flex flex-col items-center gap-2 text-center text-sm text-gray-300">
-                <Icon name={item.icon} className="h-6 w-6 text-[#00BFFF]" />
-                {item.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Portfolio */}
-        <h3 className="mb-8 mt-20 text-center text-2xl font-bold">Projects We&apos;ve Built &amp; Mentored</h3>
-        <ProjectsGrid />
-
         <div className="mt-12 text-center">
-          <a href={FORMS.project} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-            Request a Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <a href={FORMS.training} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+            Register Now
           </a>
         </div>
       </section>
 
-      {/* ───────────── WHY US ───────────── */}
+      {/* ───────────── ABOUT / WHY US / PROCESS ───────────── */}
       <section id="about" className={`relative bg-[#0E1526] ${section}`}>
         <SectionHeader eyebrow="About Us" title="Why GenovaaTech Labs">
-          GenovaaTech Labs is a deep-tech engineering company focused on Embedded Systems, IoT and
-          Edge AI. The same team that builds products for our clients mentors our interns – so you
-          learn how real engineering is done.
+          GenovaaTech Labs is a deep-tech engineering company focused on Embedded Systems, IoT, Edge
+          AI, and engineering education. We bridge the gap between theory and real-world innovation
+          through intelligent solutions, industry-oriented training, and customized project
+          development.
         </SectionHeader>
 
         <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -477,67 +233,55 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
 
-      {/* ───────────── FAQ ───────────── */}
-      <section id="faq" className={`relative ${section}`}>
-        <SectionHeader eyebrow="FAQ" title="Frequently Asked Questions" />
-        <div className="mx-auto max-w-3xl space-y-3">
-          {FAQ.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-xl border border-gray-800 bg-[#111827] px-6 py-4 open:border-gold/40"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <ChevronDown className="h-5 w-5 shrink-0 text-gold transition group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              <p className="mt-3 text-sm leading-6 text-gray-400">{item.a}</p>
-            </details>
-          ))}
+        {/* Engineering process as a compact timeline */}
+        <div className="mx-auto mt-20 max-w-6xl">
+          <h3 className="text-center text-2xl font-bold">Our Engineering Process</h3>
+          <div className="relative mt-12">
+            <div
+              aria-hidden="true"
+              className="absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-gradient-to-r from-[#00BFFF]/10 via-[#00BFFF]/60 to-[#00BFFF]/10 md:block"
+            />
+            <ol className="relative grid gap-8 md:grid-cols-4">
+            {PROCESS.map((step, i) => (
+              <li key={step.title} className="relative flex gap-4 md:block md:text-center">
+                <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00BFFF] bg-[#0B1120] text-sm font-bold text-[#00BFFF] md:mx-auto">
+                  0{i + 1}
+                </span>
+                <div>
+                  <h4 className="font-semibold md:mt-4">{step.title}</h4>
+                  <p className="mt-1 text-sm leading-6 text-gray-400 md:mt-2">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* ───────────── CONTACT CTA ───────────── */}
-      <section id="contact" className={`relative ${section} !pt-0`}>
-        <div className="mx-auto max-w-4xl rounded-2xl border border-gold/30 bg-gradient-to-br from-[#00BFFF]/15 via-[#111827] to-gold/10 px-6 py-12 text-center shadow-[0_0_60px_-24px_#f5c451] md:px-14 md:py-16">
-          <h2 className="text-3xl font-bold md:text-4xl">
-            Let&apos;s Build Something <span className="text-premium">Together</span>
-          </h2>
+      <section id="contact" className={`relative ${section}`}>
+        <div className="mx-auto max-w-4xl rounded-2xl border border-[#00BFFF]/30 bg-gradient-to-br from-[#00BFFF]/15 via-[#111827] to-[#111827] px-6 py-12 text-center md:px-14 md:py-16">
+          <h2 className="text-3xl font-bold md:text-4xl">Let&apos;s Build Something Together</h2>
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-400">
-            Have a product idea, need expert consultancy, or want to join an internship? Reach out –
-            we usually reply within a day.
+            Have a product idea, need engineering support, or want to join a training program?
+            We&apos;d love to hear from you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a href={FORMS.project} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-              Start a Project
+              Request a Project
             </a>
             <a href={FORMS.training} target="_blank" rel="noopener noreferrer" className={outlineButton}>
-              Apply for Internship
+              Register for Training
             </a>
           </div>
-
-          <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
-            {SOCIAL_LINKS.whatsapp && (
-              <li>
-                <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#00BFFF] hover:underline">
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> WhatsApp us
-                </a>
-              </li>
-            )}
-            {PHONES.map((phone) => (
-              <li key={phone}>
-                <a href={`tel:${phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 text-[#00BFFF] hover:underline">
-                  <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> {phone}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 break-all text-[#00BFFF] hover:underline">
-                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> {CONTACT_EMAIL}
-              </a>
-            </li>
-          </ul>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="mt-8 inline-flex items-center gap-2 break-all text-[#00BFFF] hover:underline"
+          >
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {CONTACT_EMAIL}
+          </a>
         </div>
       </section>
 

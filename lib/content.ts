@@ -1,13 +1,12 @@
 /**
  * All the editable text for the home page lives here.
  * Change wording, add/remove items, or fill in the optional fields — no other file needs to change.
- * `icon` values are keys of ICONS in components/Icon.tsx.
+ *
+ * ⚠️ Descriptions marked "review" are generic drafts: edit them to match what you actually offer/built.
  */
 
-import type { IconName } from "@/components/Icon";
-
 // ---------------------------------------------------------------------------
-// Hero stats. Use a number followed by an optional suffix: "50+", "100%".
+// Stats (About section). Use a number followed by an optional suffix: "50+", "100%".
 // ---------------------------------------------------------------------------
 export const STATS = [
   { value: "50+", label: "Projects Delivered" },
@@ -16,74 +15,30 @@ export const STATS = [
 ];
 
 // ---------------------------------------------------------------------------
-// "Who we work with" – the two audiences.
+// Why choose us. `icon` is a key of ICONS in components/Icon.tsx.
 // ---------------------------------------------------------------------------
-export const AUDIENCES: {
-  icon: IconName;
-  eyebrow: string;
-  title: string;
-  points: string[];
-  cta: { label: string; href: string };
-}[] = [
+export const WHY_US = [
   {
-    icon: "building",
-    eyebrow: "For Companies & Startups",
-    title: "Turn your idea into a working product",
-    points: [
-      "Embedded R&D and product development",
-      "Firmware, hardware, IoT and Edge AI",
-      "Technical consultancy and design reviews",
-    ],
-    cta: { label: "Explore R&D", href: "#rnd" },
+    icon: "wrench",
+    title: "Industry Projects",
+    desc: "Hands-on experience through real-world embedded and IoT projects.",
   },
   {
-    icon: "graduation",
-    eyebrow: "For Students",
-    title: "Learn by building real projects",
-    points: [
-      "3 & 6-month online internships with verified certificate",
-      "Mini & major projects, including AI",
-      "Mentorship from industry engineers",
-    ],
-    cta: { label: "View Internships", href: "#internships" },
-  },
-];
-
-// ---------------------------------------------------------------------------
-// Embedded R&D & product development
-// ---------------------------------------------------------------------------
-export const RND = [
-  {
-    icon: "code",
-    title: "Embedded Firmware",
-    desc: "Bare-metal and RTOS firmware, device drivers and communication protocols.",
+    icon: "users",
+    title: "Expert Mentorship",
+    desc: "Learn directly from experienced engineers with industry exposure.",
   },
   {
-    icon: "circuit",
-    title: "Custom Hardware",
-    desc: "Schematic design, component selection and PCB prototypes for your product.",
+    icon: "lightbulb",
+    title: "Practical Training",
+    desc: "Build products and gain skills through implementation-focused learning.",
   },
   {
-    icon: "wifi",
-    title: "IoT Product Design",
-    desc: "Connected devices with sensors, wireless connectivity and cloud dashboards.",
+    icon: "handshake",
+    title: "End-to-End Support",
+    desc: "From ideation to deployment, we support every stage of development.",
   },
-  {
-    icon: "brain",
-    title: "Edge AI Solutions",
-    desc: "Machine-learning models optimised to run on low-power embedded hardware.",
-  },
-  {
-    icon: "flask",
-    title: "Prototyping & PoC",
-    desc: "Fast proof-of-concepts to validate your idea before you invest in production.",
-  },
-  {
-    icon: "gauge",
-    title: "System Optimization",
-    desc: "Improving power, memory footprint and real-time performance of existing products.",
-  },
-] satisfies { icon: IconName; title: string; desc: string }[];
+] as const;
 
 export const PROCESS = [
   {
@@ -104,6 +59,52 @@ export const PROCESS = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// Services (review descriptions)
+// ---------------------------------------------------------------------------
+export const SERVICES = [
+  {
+    icon: "cpu",
+    title: "Embedded Systems Development",
+    desc: "Microcontroller and SoC-based product development, from architecture to production-ready firmware.",
+  },
+  {
+    icon: "wifi",
+    title: "IoT Product Design",
+    desc: "Connected devices with sensors, wireless connectivity and cloud dashboards.",
+  },
+  {
+    icon: "brain",
+    title: "Edge AI Solutions",
+    desc: "Machine-learning models optimised to run on-device on low-power hardware.",
+  },
+  {
+    icon: "graduation",
+    title: "Engineering Training",
+    desc: "Industry-oriented programs in C, Embedded Linux, RTOS, IoT and FPGA with hands-on labs.",
+  },
+  {
+    icon: "lightbulb",
+    title: "Project Consulting",
+    desc: "Architecture reviews, component selection and technical guidance to de-risk your product.",
+  },
+  {
+    icon: "code",
+    title: "Custom Firmware",
+    desc: "Bare-metal and RTOS firmware, device drivers and communication protocols.",
+  },
+  {
+    icon: "gauge",
+    title: "System Optimization",
+    desc: "Improving power consumption, memory footprint and real-time performance of existing systems.",
+  },
+  {
+    icon: "presentation",
+    title: "Technical Workshops",
+    desc: "Short, hands-on workshops for colleges and teams on embedded and IoT technologies.",
+  },
+] as const;
+
 export const TECH_STACK = [
   "ESP32",
   "STM32",
@@ -120,139 +121,11 @@ export const TECH_STACK = [
 ];
 
 // ---------------------------------------------------------------------------
-// Consultancy
-// ---------------------------------------------------------------------------
-export const CONSULTANCY = [
-  {
-    icon: "search",
-    title: "Architecture & Design Review",
-    desc: "An expert second look at your system design before it becomes expensive to change.",
-  },
-  {
-    icon: "package",
-    title: "Component Selection & BOM",
-    desc: "Choosing the right MCUs, sensors and modules for cost, availability and performance.",
-  },
-  {
-    icon: "lightbulb",
-    title: "Feasibility Studies",
-    desc: "Find out what is technically possible, and how, before you commit budget.",
-  },
-  {
-    icon: "wrench",
-    title: "Debugging & Project Rescue",
-    desc: "Stuck firmware, unstable hardware or missed deadlines – we help get it back on track.",
-  },
-  {
-    icon: "presentation",
-    title: "Team Training & Workshops",
-    desc: "Hands-on sessions that upskill your engineering team on embedded and IoT.",
-  },
-  {
-    icon: "messages",
-    title: "Ongoing Technical Support",
-    desc: "A dependable embedded team on call, without hiring full-time.",
-  },
-] satisfies { icon: IconName; title: string; desc: string }[];
-
-export const ENGAGEMENT_MODELS = ["Per project", "Hourly consulting", "Monthly retainer"];
-
-// ---------------------------------------------------------------------------
-// Internships (paid, online, verified certificate)
-// ---------------------------------------------------------------------------
-export const INTERNSHIP_PLANS: {
-  duration: string;
-  name: string;
-  tagline: string;
-  highlight?: boolean;
-  features: string[];
-}[] = [
-  {
-    duration: "3 Months",
-    name: "Foundation Internship",
-    tagline: "Build strong fundamentals and complete a guided project.",
-    features: [
-      "Choose one technology track",
-      "Live online sessions with mentors",
-      "Hands-on assignments every week",
-      "Guided mini project",
-      "Verified internship certificate",
-    ],
-  },
-  {
-    duration: "6 Months",
-    name: "Advanced Internship",
-    tagline: "Go deep and build an industry-grade project for your portfolio.",
-    highlight: true,
-    features: [
-      "Everything in the 3-month program",
-      "Advanced topics across multiple tracks",
-      "Industry-grade major project",
-      "1-on-1 mentor reviews",
-      "Verified internship certificate",
-      "Portfolio and interview preparation",
-    ],
-  },
-];
-
-export const INTERNSHIP_TRACKS: { icon: IconName; title: string }[] = [
-  { icon: "code", title: "Embedded C & Microcontrollers" },
-  { icon: "wifi", title: "IoT System Design" },
-  { icon: "brain", title: "Embedded AI / TinyML" },
-  { icon: "laptop", title: "Embedded Linux" },
-  { icon: "cpu", title: "RTOS Development" },
-  { icon: "circuit", title: "FPGA Development" },
-];
-
-export const INTERNSHIP_STEPS = [
-  { title: "Apply", desc: "Fill in the short application form." },
-  { title: "Connect", desc: "A quick call to pick your track and duration." },
-  { title: "Onboard", desc: "Join your batch online and meet your mentor." },
-  { title: "Build", desc: "Learn, complete assignments and build your project." },
-  { title: "Get Certified", desc: "Receive your verified internship certificate." },
-];
-
-// ---------------------------------------------------------------------------
-// Mini & major projects
-// ---------------------------------------------------------------------------
-export const PROJECT_TYPES = [
-  {
-    icon: "rocket",
-    title: "Mini Projects",
-    for: "2nd & 3rd year students",
-    points: ["Short, guided builds", "Hardware + firmware", "Portfolio-ready results"],
-  },
-  {
-    icon: "award",
-    title: "Major Projects",
-    for: "Final-year students",
-    points: ["End-to-end project build", "Mentorship from start to demo", "Report and presentation support"],
-  },
-] satisfies { icon: IconName; title: string; for: string; points: string[] }[];
-
-export const PROJECT_INCLUDES: { icon: IconName; label: string }[] = [
-  { icon: "cpu", label: "Working hardware" },
-  { icon: "code", label: "Complete source code" },
-  { icon: "file", label: "Project report" },
-  { icon: "presentation", label: "Presentation slides" },
-  { icon: "users", label: "Demo & viva support" },
-];
-
-export const AI_PROJECT_IDEAS = [
-  "Face recognition attendance",
-  "Driver drowsiness detection",
-  "Plant disease detection",
-  "Voice-controlled automation",
-  "Gesture recognition",
-  "Smart surveillance with object detection",
-];
-
-// ---------------------------------------------------------------------------
-// Project portfolio. `category` must be one of PROJECT_CATEGORIES.
+// Projects (review descriptions). `category` must be one of PROJECT_CATEGORIES.
 // ---------------------------------------------------------------------------
 export const PROJECT_CATEGORIES = [
-  "AI & Edge AI",
   "Smart Home & Security",
+  "Edge AI",
   "Health & Safety",
   "Smart City & Industry",
 ] as const;
@@ -261,24 +134,14 @@ export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export const PROJECTS: { title: string; category: ProjectCategory; desc: string }[] = [
   {
-    title: "AI-Powered Surveillance Camera",
-    category: "AI & Edge AI",
-    desc: "Camera that detects people and events on-device and sends alerts.",
-  },
-  {
-    title: "Driver Monitoring System",
-    category: "AI & Edge AI",
-    desc: "Vision-based drowsiness and distraction detection for drivers.",
-  },
-  {
-    title: "AI-Powered Personal Assistant",
-    category: "AI & Edge AI",
-    desc: "Voice-driven assistant running intelligence on embedded hardware.",
-  },
-  {
     title: "Smart Home Automation",
     category: "Smart Home & Security",
     desc: "Remote monitoring and control of home appliances from a mobile app.",
+  },
+  {
+    title: "AI-Powered Surveillance Camera",
+    category: "Edge AI",
+    desc: "Camera that detects people and events on-device and sends alerts.",
   },
   {
     title: "Wearable Health Monitor",
@@ -306,9 +169,19 @@ export const PROJECTS: { title: string; category: ProjectCategory; desc: string 
     desc: "Real-time energy consumption monitoring with remote reporting.",
   },
   {
+    title: "Driver Monitoring System",
+    category: "Edge AI",
+    desc: "Vision-based drowsiness and distraction detection for drivers.",
+  },
+  {
     title: "Smart Parking Solution",
     category: "Smart City & Industry",
     desc: "Parking-slot occupancy detection with live availability updates.",
+  },
+  {
+    title: "AI-Powered Personal Assistant",
+    category: "Edge AI",
+    desc: "Voice-driven assistant running intelligence on embedded hardware.",
   },
   {
     title: "Home Security System",
@@ -323,78 +196,99 @@ export const PROJECTS: { title: string; category: ProjectCategory; desc: string 
 ];
 
 // ---------------------------------------------------------------------------
-// Short training courses (shown inside the Internships section).
-// The titles also populate the course dropdown on the /contact form.
+// Training programs. `duration`, `mode` and `fee` are optional:
+// leave them as "" to hide them, or fill them in (e.g. "8 weeks", "Online & Offline", "₹4,999").
+// The program titles also populate the course dropdown on the /contact form.
 // ---------------------------------------------------------------------------
 export const TRAINING: {
   title: string;
-  /** "course" = short course, "project" = student project program */
+  /** "course" = training program card, "project" = shown in the Student Projects card */
   kind: "course" | "project";
   level: string;
+  topics: string[];
+  duration: string;
+  mode: string;
+  fee: string;
 }[] = [
-  { title: "C Programming", kind: "course", level: "Beginner" },
-  { title: "C++ Programming", kind: "course", level: "Beginner – Intermediate" },
-  { title: "Embedded Linux", kind: "course", level: "Intermediate" },
-  { title: "RTOS Development", kind: "course", level: "Intermediate" },
-  { title: "Embedded AI Programming", kind: "course", level: "Intermediate" },
-  { title: "IoT System Design", kind: "course", level: "Beginner – Intermediate" },
-  { title: "FPGA Development", kind: "course", level: "Intermediate" },
-  { title: "Mini Projects", kind: "project", level: "All levels" },
-  { title: "Major Projects", kind: "project", level: "Final-year students" },
-];
-
-// ---------------------------------------------------------------------------
-// Why choose us
-// ---------------------------------------------------------------------------
-export const WHY_US = [
   {
-    icon: "wrench",
-    title: "Real Industry Work",
-    desc: "Students and clients benefit from the same R&D team that builds real products.",
+    title: "C Programming",
+    kind: "course",
+    level: "Beginner",
+    topics: ["Pointers & memory", "Structures & unions", "Bit manipulation", "Debugging"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    icon: "users",
-    title: "Expert Mentorship",
-    desc: "Learn directly from experienced engineers with industry exposure.",
+    title: "C++ Programming",
+    kind: "course",
+    level: "Beginner – Intermediate",
+    topics: ["OOP & classes", "Templates & STL", "Modern C++", "C++ for embedded"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    icon: "badge",
-    title: "Verified Certification",
-    desc: "Every internship ends with a verified certificate you can share with employers.",
+    title: "Embedded Linux",
+    kind: "course",
+    level: "Intermediate",
+    topics: ["Boot process", "Cross-compilation", "Device tree & drivers", "Yocto / Buildroot basics"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    icon: "handshake",
-    title: "End-to-End Support",
-    desc: "From idea to deployment – or from first class to final demo – we're with you.",
-  },
-] satisfies { icon: IconName; title: string; desc: string }[];
-
-// ---------------------------------------------------------------------------
-// FAQ
-// ---------------------------------------------------------------------------
-export const FAQ = [
-  {
-    q: "Are the internships online?",
-    a: "Yes. Sessions, mentoring and project reviews all happen online, so you can join from anywhere.",
+    title: "RTOS Development",
+    kind: "course",
+    level: "Intermediate",
+    topics: ["Tasks & scheduling", "Queues & semaphores", "FreeRTOS", "Real-time debugging"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    q: "Is this a paid internship?",
-    a: "Yes, it is a paid program for students. Contact us on WhatsApp or call for the current fee and batch dates.",
+    title: "Embedded AI Programming",
+    kind: "course",
+    level: "Intermediate",
+    topics: ["ML fundamentals", "TensorFlow Lite Micro", "Model quantisation", "Deploying on MCUs"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    q: "Will I get a certificate?",
-    a: "Yes. On successful completion you receive a verified internship certificate from GenovaaTech Labs.",
+    title: "IoT System Design",
+    kind: "course",
+    level: "Beginner – Intermediate",
+    topics: ["Sensors & actuators", "Wi-Fi / BLE", "MQTT", "Cloud dashboards"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    q: "What is the difference between the 3-month and 6-month internship?",
-    a: "The 3-month program builds strong fundamentals with a guided mini project. The 6-month program goes deeper and includes an industry-grade major project with 1-on-1 mentor reviews.",
+    title: "FPGA Development",
+    kind: "course",
+    level: "Intermediate",
+    topics: ["Digital design", "Verilog / VHDL", "Simulation", "Synthesis on FPGA boards"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    q: "Can I do my final-year (major) project with you?",
-    a: "Yes. We guide you end-to-end – idea, hardware, code, report, presentation and demo – including AI-based projects.",
+    title: "Mini Projects",
+    kind: "project",
+    level: "All levels",
+    topics: ["Guided short projects", "Hardware + firmware", "Portfolio-ready results"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
   {
-    q: "Do you work with companies on product development?",
-    a: "Yes. We take on embedded R&D, IoT and Edge AI product development, and offer consultancy on a per-project, hourly or retainer basis.",
+    title: "Major Projects",
+    kind: "project",
+    level: "Final-year students",
+    topics: ["End-to-end project build", "Mentorship", "Documentation & demo support"],
+    duration: "",
+    mode: "",
+    fee: "",
   },
 ];
