@@ -39,6 +39,7 @@ export const NAV_LINKS = [
   { id: "consultancy", label: "Consultancy", href: "/#consultancy" },
   { id: "internships", label: "Internships", href: "/#internships" },
   { id: "projects", label: "Projects", href: "/#projects" },
+  { id: "reviews", label: "Reviews", href: "/#reviews" },
   { id: "shop", label: "Shop", href: "/shop" },
   { id: "contact", label: "Contact", href: "/#contact" },
 ];

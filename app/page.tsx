@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, Phone, Quote } from "lucide-react";
 import HeroOrbit from "@/components/HeroOrbit";
 import ParticlesBG from "@/components/ParticlesBG";
 import Navbar from "@/components/Navbar";
@@ -21,6 +21,7 @@ import {
   PROCESS,
   PROJECT_INCLUDES,
   PROJECT_TYPES,
+  REVIEWS,
   RND,
   STATS,
   TECH_STACK,
@@ -445,8 +446,47 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── REVIEWS ───────────── */}
+      <section id="reviews" className={`relative bg-[#0E1526] ${section}`}>
+        <SectionHeader eyebrow="Client Reviews" title="What Our Clients Say">
+          Real feedback from the people we have built projects with.
+        </SectionHeader>
+
+        <div className={`mx-auto grid gap-6 ${REVIEWS.length > 1 ? "max-w-6xl md:grid-cols-2" : "max-w-3xl"}`}>
+          {REVIEWS.map((review, i) => (
+            <Reveal
+              key={review.name}
+              delay={stagger(i, 2)}
+              className="relative flex flex-col rounded-2xl border border-accent/40 bg-gradient-to-br from-[#00BFFF]/10 via-[#111827] to-accent/10 p-8 text-left shadow-[0_0_50px_-24px_#3b82f6] md:p-10"
+            >
+              <Quote className="h-10 w-10 text-[#00BFFF]" aria-hidden="true" />
+              <blockquote className="mt-5 text-lg leading-8 text-gray-200">{review.text}</blockquote>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {review.highlights.map((highlight) => (
+                  <li key={highlight} className={`${badge} inline-flex items-center gap-1.5`}>
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" /> {highlight}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex items-center gap-4 border-t border-gray-800 pt-6">
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-lg font-bold text-[#04121f]"
+                >
+                  {review.name.charAt(0)}
+                </span>
+                <div>
+                  <p className="font-semibold">{review.name}</p>
+                  <p className="text-sm text-gray-400">{review.role}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* ───────────── WHY US ───────────── */}
-      <section id="about" className={`relative bg-[#0E1526] ${section}`}>
+      <section id="about" className={`relative ${section}`}>
         <SectionHeader eyebrow="About Us" title="Why GenovaaTech Labs">
           GenovaaTech Labs is a deep-tech engineering company focused on Embedded Systems, IoT and
           Edge AI. The same team that builds products for our clients mentors our interns – so you
@@ -469,7 +509,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── FAQ ───────────── */}
-      <section id="faq" className={`relative ${section}`}>
+      <section id="faq" className={`relative bg-[#0E1526] ${section}`}>
         <SectionHeader eyebrow="FAQ" title="Frequently Asked Questions" />
         <div className="mx-auto max-w-3xl space-y-3">
           {FAQ.map((item) => (
@@ -488,7 +528,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── CONTACT CTA ───────────── */}
-      <section id="contact" className={`relative ${section} !pt-0`}>
+      <section id="contact" className={`relative ${section}`}>
         <div className="mx-auto max-w-4xl rounded-2xl border border-accent/30 bg-gradient-to-br from-[#00BFFF]/15 via-[#111827] to-accent/10 px-6 py-12 text-center shadow-[0_0_60px_-24px_#3b82f6] md:px-14 md:py-16">
           <h2 className="text-3xl font-bold md:text-4xl">
             Let&apos;s Build Something <span className="text-premium">Together</span>

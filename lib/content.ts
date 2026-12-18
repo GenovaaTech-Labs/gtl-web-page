@@ -344,6 +344,20 @@ export const TRAINING: {
 ];
 
 // ---------------------------------------------------------------------------
+// Client reviews. Add a new object to show another review; the grid adapts.
+// `highlights` are short phrases from the review, shown as tags.
+// ---------------------------------------------------------------------------
+export const REVIEWS: { name: string; role: string; text: string; highlights: string[] }[] = [
+  {
+    name: "Kiran J.",
+    role: "Project client",
+    text:
+      "We had a good experience with GenovaaTech Labs. You understood our project requirements and completed the work as expected. The project is working well and we are happy with the final output. You were supportive and cooperative throughout the process and helped us whenever needed. Overall, we are satisfied with your work and really appreciate your efforts in helping us complete our project. Thank you GenovaaTech Labs for your support.",
+    highlights: ["Requirements understood", "Delivered as expected", "Support throughout"],
+  },
+];
+
+// ---------------------------------------------------------------------------
 // Why choose us
 // ---------------------------------------------------------------------------
 export const WHY_US = [
