@@ -499,11 +499,9 @@ export default async function Home() {
           ))}
         </div>
 
-        {reviewsEnabled && (
-          <Reveal className="mx-auto mt-12 max-w-3xl">
-            <ReviewForm />
-          </Reveal>
-        )}
+        <Reveal className="mx-auto mt-12 max-w-3xl">
+          <ReviewForm canPublish={reviewsEnabled} />
+        </Reveal>
       </section>
 
       {/* ───────────── WHY US ───────────── */}
