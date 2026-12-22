@@ -7,6 +7,8 @@ import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
 import Icon from "@/components/Icon";
 import ProjectsGrid from "@/components/ProjectsGrid";
+import ReviewForm from "@/components/ReviewForm";
+import { getPublishedReviews, reviewsEnabled } from "@/lib/reviews-store";
 import SectionHeader from "@/components/SectionHeader";
 import { badge, card, iconBox, outlineButton, primaryButton, section } from "@/components/ui";
 import {
@@ -72,7 +74,17 @@ function TickList({ items, className = "" }: { items: string[]; className?: stri
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const allReviews = [
+    ...REVIEWS,
+    ...(await getPublishedReviews()).map((r) => ({
+      name: r.name,
+      project: r.project,
+      text: r.text,
+      highlights: [] as string[],
+    })),
+  ];
+
   return (
     <main className="relative overflow-hidden bg-[#0B1120] text-white">
       <script
@@ -452,23 +464,26 @@ export default function Home() {
           Real feedback from the people we have built projects with.
         </SectionHeader>
 
-        <div className={`mx-auto grid gap-6 ${REVIEWS.length > 1 ? "max-w-6xl md:grid-cols-2" : "max-w-3xl"}`}>
-          {REVIEWS.map((review, i) => (
+        <div className={`mx-auto grid gap-6 ${allReviews.length > 1 ? "max-w-6xl md:grid-cols-2" : "max-w-3xl"}`}>
+          {allReviews.map((review, i) => (
             <Reveal
-              key={review.name}
+              key={`${review.name}-${i}`}
               delay={stagger(i, 2)}
               className="relative flex flex-col rounded-2xl border border-accent/40 bg-gradient-to-br from-[#00BFFF]/10 via-[#111827] to-accent/10 p-8 text-left shadow-[0_0_50px_-24px_#3b82f6] md:p-10"
             >
               <Quote className="h-10 w-10 text-[#00BFFF]" aria-hidden="true" />
               <blockquote className="mt-5 text-lg leading-8 text-gray-200">{review.text}</blockquote>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {review.highlights.map((highlight) => (
-                  <li key={highlight} className={`${badge} inline-flex items-center gap-1.5`}>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" /> {highlight}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex items-center gap-4 border-t border-gray-800 pt-6">
+              {review.highlights.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {review.highlights.map((highlight) => (
+                    <li key={highlight} className={`${badge} inline-flex items-center gap-1.5`}>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {highlight}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex-1 min-h-8" aria-hidden="true" />
+              <div className="flex items-center gap-4 border-t border-gray-800 pt-6">
                 <span
                   aria-hidden="true"
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-lg font-bold text-[#04121f]"
@@ -477,12 +492,18 @@ export default function Home() {
                 </span>
                 <div>
                   <p className="font-semibold">{review.name}</p>
-                  <p className="text-sm text-gray-400">{review.role}</p>
+                  {review.project && <p className="text-sm text-[#00BFFF]">Project: {review.project}</p>}
                 </div>
               </div>
             </Reveal>
           ))}
         </div>
+
+        {reviewsEnabled && (
+          <Reveal className="mx-auto mt-12 max-w-3xl">
+            <ReviewForm />
+          </Reveal>
+        )}
       </section>
 
       {/* ───────────── WHY US ───────────── */}
