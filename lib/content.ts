@@ -356,6 +356,7 @@ export const REVIEWS: { name: string; project?: string; text: string; highlights
   },
   {
     name: "Prajnavi C.",
+    project: "FMCW Radar",
     text:
       "We had a wonderful experience working with GenovaaTech Labs. Your team demonstrated a good understanding of our project requirements and provided the right guidance throughout the development process. We really appreciate your timely response, technical support, and commitment to completing the project successfully. Whenever we needed any information or clarification, your team was always available to help us. The overall process was smooth, and the final output met our expectations. Thank you, GenovaaTech Labs, for your excellent support, cooperation, and dedication. We truly appreciate your efforts.",
     highlights: ["Right guidance throughout", "Timely technical support", "Met our expectations"],
