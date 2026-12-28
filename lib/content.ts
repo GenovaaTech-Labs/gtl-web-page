@@ -354,6 +354,12 @@ export const REVIEWS: { name: string; project?: string; text: string; highlights
       "We had a good experience with GenovaaTech Labs. You understood our project requirements and completed the work as expected. The project is working well and we are happy with the final output. You were supportive and cooperative throughout the process and helped us whenever needed. Overall, we are satisfied with your work and really appreciate your efforts in helping us complete our project. Thank you GenovaaTech Labs for your support.",
     highlights: ["Requirements understood", "Delivered as expected", "Support throughout"],
   },
+  {
+    name: "Prajnavi C.",
+    text:
+      "We had a wonderful experience working with GenovaaTech Labs. Your team demonstrated a good understanding of our project requirements and provided the right guidance throughout the development process. We really appreciate your timely response, technical support, and commitment to completing the project successfully. Whenever we needed any information or clarification, your team was always available to help us. The overall process was smooth, and the final output met our expectations. Thank you, GenovaaTech Labs, for your excellent support, cooperation, and dedication. We truly appreciate your efforts.",
+    highlights: ["Right guidance throughout", "Timely technical support", "Met our expectations"],
+  },
 ];
 
 // ---------------------------------------------------------------------------
