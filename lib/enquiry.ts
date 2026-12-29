@@ -44,6 +44,7 @@ export type EnquiryField =
   | "course"
   | "duration"
   | "track"
+  | "promo"
   | "message";
 
 export type EnquiryResult =

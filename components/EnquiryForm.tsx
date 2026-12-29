@@ -19,9 +19,10 @@ const inputClass =
 
 const labelClass = "mb-2 block text-sm font-medium text-gray-300";
 
-const MAX = { name: 100, email: 200, phone: 20, organization: 150, message: 3000 };
+const MAX = { name: 100, email: 200, phone: 20, organization: 150, promo: 20, message: 3000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+\d][\d\s()-]{6,19}$/;
+const PROMO_RE = /^[A-Z0-9-]{3,20}$/;
 
 const SEND_FAILED = `Sorry, we couldn't send your message right now. Please WhatsApp us or email ${CONTACT_EMAIL}.`;
 
@@ -50,6 +51,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
     const email = read(form, "email");
     const phone = read(form, "phone");
     const organization = read(form, "organization");
+    const promo = read(form, "promo").toUpperCase();
     const course = read(form, "course");
     const duration = read(form, "duration");
     const track = read(form, "track");
@@ -62,6 +64,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
     if (isStudent && !phone) fieldErrors.phone = "Please enter your phone / WhatsApp number.";
     else if (phone && !PHONE_RE.test(phone)) fieldErrors.phone = "Please enter a valid phone number.";
     if (organization.length > MAX.organization) fieldErrors.organization = "This is too long.";
+    if (promo && !PROMO_RE.test(promo)) fieldErrors.promo = "Please check the promo code (letters and numbers only).";
     if (type === "internship" && !INTERNSHIP_DURATIONS.includes(duration)) fieldErrors.duration = "Please choose a duration.";
     if (type === "internship" && !INTERNSHIP_TRACK_NAMES.includes(track)) fieldErrors.track = "Please choose a track.";
     if (type === "training" && !COURSES.includes(course)) fieldErrors.course = "Please choose a program.";
@@ -82,7 +85,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
     const label = ENQUIRY_TYPES[type];
     const detail = type === "internship" ? ` – ${duration}, ${track}` : type === "training" ? ` – ${course}` : "";
     const payload = new FormData();
-    payload.set("_subject", `[${label}] ${name}${detail}`);
+    payload.set("_subject", `[${label}] ${name}${detail}${promo ? ` · Promo ${promo}` : ""}`);
     payload.set("_gotcha", read(form, "_gotcha")); // honeypot: Formspree silently drops spam that fills it
     payload.set("Enquiry type", label);
     payload.set("Name", name);
@@ -94,6 +97,7 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
       payload.set("Track", track);
     }
     if (type === "training") payload.set("Program", course);
+    payload.set("Promo code", promo || "—");
     payload.set("Message", message || "—");
 
     setPending(true);
@@ -263,6 +267,22 @@ export default function EnquiryForm({ initialType }: { initialType: EnquiryType 
       )}
 
       {type === "training" && select("course", "Program", "Select a program", COURSES)}
+
+      <div className="md:w-1/2 md:pr-3">
+        <label htmlFor="promo" className={labelClass}>
+          Promo code (optional)
+        </label>
+        <input
+          {...fieldProps("promo")}
+          maxLength={MAX.promo}
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          placeholder="e.g. GTL20"
+          className={`${inputClass} uppercase placeholder:normal-case`}
+        />
+        {errorText("promo")}
+      </div>
 
       <div>
         <label htmlFor="message" className={labelClass}>
